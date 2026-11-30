@@ -1463,7 +1463,7 @@ requires-dist = [
     { name = "insights-analytics-collector", specifier = ">=0.3.0" },
     { name = "logstash-formatter", marker = "extra == 'insights'" },
     { name = "pillow", specifier = ">=13.0.0" },
-    { name = "pulp-ansible", specifier = ">=0.30.3,<0.31" },
+    { name = "pulp-ansible", specifier = ">=0.30.4,<0.31" },
     { name = "pulp-container", specifier = ">=2.27.11,<2.28" },
     { name = "pulpcore", specifier = ">=3.105.24,<3.106" },
     { name = "pyasn1", specifier = ">=0.6.4" },
@@ -2504,7 +2504,7 @@ wheels = [
 
 [[package]]
 name = "pulp-ansible"
-version = "0.30.3"
+version = "0.30.4"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "galaxy-importer" },
@@ -2515,9 +2515,9 @@ dependencies = [
     { name = "pyyaml" },
     { name = "semantic-version" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/88/b7/dcee1eecccfa1397f1414703b677f3eb8bee638076c970a1eaa8d537dde0/pulp_ansible-0.30.3.tar.gz", hash = "sha256:26dbaf36d9f0fd32267306ea9b4d8be651cb074cf13a83b84c354478b60c6d20", size = 164742, upload-time = "2026-10-21T08:15:09.3Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/dd/f1/ae7fc172803a7d76e4efcd0ed10e30d87da8368845e84c4a6d1295660118/pulp_ansible-0.30.4.tar.gz", hash = "sha256:13b0e5cc7ed9433371a6eac01c590a382ef4b8d1b011feb3190a7d9d3c96b9a6", size = 165737, upload-time = "2026-11-11T13:01:42.778Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/b4/5c/55ca7fd3f64d75d82a930f229beb1a51e9fe431d0aa6817c0168f641400c/pulp_ansible-0.30.3-py3-none-any.whl", hash = "sha256:a7992fe40d89bf369841c267f080a5e3eafa6708e3793e08c2edb6b04f7e58ac", size = 197727, upload-time = "2026-10-21T08:15:07.506Z" },
+    { url = "https://files.pythonhosted.org/packages/da/79/86d75ef48c172fa1cd10c04c3ad25ef94cc58b4215e0542d5327bd90313b/pulp_ansible-0.30.4-py3-none-any.whl", hash = "sha256:d2471512d4ba28b73b9e2b1c9819d26bb0304e99f13f113186c8bfd196bdeb6f", size = 198819, upload-time = "2026-11-11T13:01:40.981Z" },
 ]
 
 [[package]]

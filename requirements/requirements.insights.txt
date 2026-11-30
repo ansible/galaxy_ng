@@ -333,7 +333,7 @@ psycopg==3.3.6
     # via pulpcore
 psycopg-binary==3.3.6 ; implementation_name != 'pypy'
     # via psycopg
-pulp-ansible==0.30.3
+pulp-ansible==0.30.4
     # via galaxy-ng
 pulp-container==2.27.13
     # via galaxy-ng
