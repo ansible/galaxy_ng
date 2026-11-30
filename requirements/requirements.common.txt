@@ -63,7 +63,7 @@ botocore==1.43.109
     # via
     #   boto3
     #   s3transfer
-bracex==3.0.1
+bracex==3.2.4
     # via wcmatch
 certifi==2026.10.23
     # via requests
@@ -176,7 +176,7 @@ dynaconf==3.2.13
     #   django-ansible-base
     #   galaxy-ng
     #   pulpcore
-filelock==4.0.12
+filelock==4.3.2
     # via ansible-lint
 flake8==6.1.0
     # via galaxy-importer
@@ -204,8 +204,6 @@ idna==3.20
     #   requests
     #   url-normalize
     #   yarl
-importlib-metadata==8.7.1
-    # via opentelemetry-api
 inflection==0.5.1
     # via
     #   django-ansible-base
@@ -261,25 +259,31 @@ oauthlib==4.0.1
     # via
     #   requests-oauthlib
     #   social-auth-core
-opentelemetry-api==1.40.0
+opentelemetry-api==1.45.2
     # via
+    #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-http
     #   opentelemetry-sdk
     #   opentelemetry-semantic-conventions
     #   pulpcore
-opentelemetry-exporter-otlp-proto-common==1.40.0
+opentelemetry-exporter-http-transport==0.66b2
     # via opentelemetry-exporter-otlp-proto-http
-opentelemetry-exporter-otlp-proto-http==1.40.0
+opentelemetry-exporter-otlp-common==0.66b2
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-common==1.45.2
+    # via opentelemetry-exporter-otlp-proto-http
+opentelemetry-exporter-otlp-proto-http==1.45.2
     # via pulpcore
-opentelemetry-proto==1.40.0
+opentelemetry-proto==1.45.2
     # via
     #   opentelemetry-exporter-otlp-proto-common
     #   opentelemetry-exporter-otlp-proto-http
-opentelemetry-sdk==1.40.0
+opentelemetry-sdk==1.45.2
     # via
+    #   opentelemetry-exporter-otlp-common
     #   opentelemetry-exporter-otlp-proto-http
     #   pulpcore
-opentelemetry-semantic-conventions==0.61b0
+opentelemetry-semantic-conventions==0.66b2
     # via opentelemetry-sdk
 packaging==26.2
     # via
@@ -410,6 +414,7 @@ requests==2.33.1
     #   django-ansible-base
     #   galaxy-importer
     #   insights-analytics-collector
+    #   opentelemetry-exporter-http-transport
     #   opentelemetry-exporter-otlp-proto-http
     #   pulp-glue
     #   requests-oauthlib
@@ -432,7 +437,7 @@ semantic-version==2.10.0
     # via
     #   galaxy-importer
     #   pulp-ansible
-setuptools==81.0.0
+setuptools==84.2.1
     # via pbr
 six==1.17.0
     # via python-dateutil
@@ -489,7 +494,7 @@ urllib3==2.8.0
     #   requests
 uuid6==2025.0.1
     # via pulpcore
-wcmatch==11.0.1
+wcmatch==12.0.4
     # via ansible-lint
 whitenoise==6.12.0
     # via pulpcore
@@ -499,5 +504,3 @@ yarl==1.25.1
     # via
     #   aiohttp
     #   pulpcore
-zipp==4.1.1
-    # via importlib-metadata
