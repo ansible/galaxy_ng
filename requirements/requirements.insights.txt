@@ -187,7 +187,7 @@ frozenlist==1.8.0
     # via
     #   aiohttp
     #   aiosignal
-galaxy-importer==0.4.43
+galaxy-importer==0.4.45
     # via
     #   galaxy-ng
     #   pulp-ansible
@@ -241,7 +241,7 @@ jsonschema-specifications==2025.9.1
     # via jsonschema
 logstash-formatter==0.5.17
     # via galaxy-ng
-markdown==3.11
+markdown==3.11.4
     # via galaxy-importer
 markupsafe==3.0.4
     # via jinja2

@@ -1356,7 +1356,7 @@ wheels = [
 
 [[package]]
 name = "galaxy-importer"
-version = "0.4.43"
+version = "0.4.45"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "ansible-builder" },
@@ -1371,9 +1371,9 @@ dependencies = [
     { name = "requests" },
     { name = "semantic-version" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/ff/f9/87411d64c6c8f4a4c8491c4f843b3e6bcd994bedec48e39e1f696e12d1fd/galaxy_importer-0.4.43.tar.gz", hash = "sha256:c5418796fe17c87f46ffb3b382ccaacf615d57927eca812c5f5411f9216c9b5c", size = 49554, upload-time = "2026-08-21T18:28:47.284Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/a6/e2/86fb329e1cb71772ee16d1a66d6c2039465753ca7ee677994d2e20a87383/galaxy_importer-0.4.45.tar.gz", hash = "sha256:189204ab6ca8d4f1619ac8eae7bb9867088a48fc31ba13cf0d4b10ff4f4ad857", size = 50236, upload-time = "2026-11-27T09:38:49.925Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ae/c1/2450b5ebed3fbed33034cd73761289d6e9b5e014fe0352ba16d32f925ad4/galaxy_importer-0.4.43-py3-none-any.whl", hash = "sha256:9bdcb0f4154afa7c18b6b38501418188222e8762c756421dbb152be1335d49d1", size = 65204, upload-time = "2026-08-21T18:28:46.239Z" },
+    { url = "https://files.pythonhosted.org/packages/11/3d/a11d725ad7754665fa6269f8edcbc47bc19e858b0f1651f0cec30a69a8df/galaxy_importer-0.4.45-py3-none-any.whl", hash = "sha256:ec9d77f95d8e700ad0792fff0fc909e395af963dbd8aa862b1ab30c8bff6f53e", size = 66019, upload-time = "2026-11-27T09:38:48.813Z" },
 ]
 
 [[package]]
@@ -1744,11 +1744,11 @@ sdist = { url = "https://files.pythonhosted.org/packages/7f/69/73c5b373ac656de0e
 
 [[package]]
 name = "markdown"
-version = "3.11"
+version = "3.11.4"
 source = { registry = "https://pypi.org/simple" }
-sdist = { url = "https://files.pythonhosted.org/packages/f8/4f/700155c8c20d9e655dd0732b5fc3c7614f291b9148da271d7388e50bf774/markdown-3.11.tar.gz", hash = "sha256:180224db6aed87ba9ce1f2781ebcd5826253de8ff637112090e24b84502bbf9f", size = 485623, upload-time = "2026-09-25T13:46:23.473Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/1c/ff/8644daa33bfdf552c9cfec8d1fc2c690f57a347808f62c406ac6557329c2/markdown-3.11.4.tar.gz", hash = "sha256:c911a757f33d64a2578bed2d20c57e007b2aedd8a67bceabd593b31143d54ead", size = 505340, upload-time = "2026-11-25T16:26:12.029Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/ec/1e/32971905a7ab47f8b66866ed949fa48b104ba1c4a6fa57794c4f2c4b2cb8/markdown-3.11-py3-none-any.whl", hash = "sha256:cd6c89e7eb308c8b332ed673215a52d208a43f8bacc030b1419376129408719e", size = 111296, upload-time = "2026-09-25T13:46:22.163Z" },
+    { url = "https://files.pythonhosted.org/packages/61/54/188fcc228c71a4ae33244008af08c2e7b1945b657390f56d82dfbe4059f0/markdown-3.11.4-py3-none-any.whl", hash = "sha256:2e30b19cead1968f391206e184ca67dfe6805c2eb8f383fb07b4dc90f8288075", size = 119551, upload-time = "2026-11-25T16:26:10.692Z" },
 ]
 
 [[package]]
