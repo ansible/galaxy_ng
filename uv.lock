@@ -1464,7 +1464,7 @@ requires-dist = [
     { name = "logstash-formatter", marker = "extra == 'insights'" },
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pulp-ansible", specifier = ">=0.30.4,<0.31" },
-    { name = "pulp-container", specifier = ">=2.27.11,<2.28" },
+    { name = "pulp-container", specifier = ">=2.27.14,<2.28" },
     { name = "pulpcore", specifier = ">=3.105.24,<3.106" },
     { name = "pyasn1", specifier = ">=0.6.4" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.14.0" },
@@ -2522,7 +2522,7 @@ wheels = [
 
 [[package]]
 name = "pulp-container"
-version = "2.27.13"
+version = "2.27.15"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "jsonschema" },
@@ -2530,9 +2530,9 @@ dependencies = [
     { name = "pyjwt", extra = ["crypto"] },
     { name = "pysequoia" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/41/e0/9995dacd023568f8507fefaa5fd1616dabf8cd00c3a52620e62fe294a34b/pulp_container-2.27.13.tar.gz", hash = "sha256:489ad0a3e5fd77226b3afbfe24a3bd6468d9589569e82c9ab5428685d8bc7718", size = 170339, upload-time = "2026-10-07T12:49:02.065Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/3c/f4/dab7bed26b6a055a636948c4d45e9f59d57e4b0cfc457a723f6f36c96387/pulp_container-2.27.15.tar.gz", hash = "sha256:66d5965b6f764b11719420bd574c8f04ff308e51fe53aed18428ebd08b834bfb", size = 171073, upload-time = "2026-10-28T02:30:18.456Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/44/ed/cf321cfb09c7f4ec38811f7c5498a4af4e13dd56ddd7eda5b98e526bcacb/pulp_container-2.27.13-py3-none-any.whl", hash = "sha256:7470d9c363dcf66f9910c05f78a72e5e06bdbcf90fa22dd74aa15a06aabf252f", size = 207932, upload-time = "2026-10-07T12:49:00.617Z" },
+    { url = "https://files.pythonhosted.org/packages/e1/3b/c94fd003d960532bd0baa2a065c543d1254c49b5a336cc851db2b492e905/pulp_container-2.27.15-py3-none-any.whl", hash = "sha256:d8a645be2d8b0d14758d463fee42155da5986c860e552a1ee655e0bd701a79ad", size = 208729, upload-time = "2026-10-28T02:30:16.904Z" },
 ]
 
 [[package]]
