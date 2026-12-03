@@ -62,7 +62,7 @@ boto3==1.43.109
     #   django-storages
     #   galaxy-ng
     #   watchtower
-botocore==1.43.109
+botocore==1.43.127
     # via
     #   boto3
     #   s3transfer
