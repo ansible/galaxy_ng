@@ -179,7 +179,7 @@ dynaconf==3.2.13
     #   django-ansible-base
     #   galaxy-ng
     #   pulpcore
-filelock==4.3.2
+filelock==4.2.1
     # via ansible-lint
 flake8==6.1.0
     # via galaxy-importer

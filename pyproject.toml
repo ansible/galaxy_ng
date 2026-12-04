@@ -63,6 +63,16 @@ insights = [
 ]
 standalone = []
 
+[tool.uv]
+constraint-dependencies = [
+  # filelock 4.2.10+ and 4.3.0+ declare a python-sbom build hook in their
+  # sdists, which the automation-hub-container hermetic builder
+  # (--no-build-isolation) cannot satisfy. 4.2.1 is the first release with
+  # the filelock fix tracked in AAP-98690; pin it exactly so resolution
+  # cannot drift onto a hook-carrying release.
+  "filelock==4.2.1",
+]
+
 [dependency-groups]
 dev = [
   "coverage",
