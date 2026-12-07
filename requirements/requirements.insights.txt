@@ -105,7 +105,7 @@ distro==1.9.0
     #   ansible-lint
     #   bindep
     #   galaxy-ng
-django==5.2.18
+django==5.2.20
     # via
     #   django-ansible-base
     #   django-auth-ldap
