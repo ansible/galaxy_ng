@@ -20,7 +20,7 @@ ansible-builder==3.1.1
     # via galaxy-importer
 ansible-compat==26.9.0
     # via ansible-lint
-ansible-core==2.21.5
+ansible-core==2.21.7
     # via
     #   ansible-compat
     #   ansible-lint
