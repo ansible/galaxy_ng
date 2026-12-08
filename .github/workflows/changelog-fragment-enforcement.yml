@@ -12,7 +12,7 @@ on:
       - '!stable-2.4'
     paths:
       - 'galaxy_ng/app/static/galaxy.json'
-      - 'changelogs/fragments/**'
+      - 'api_changelog/fragments/**'
 
 permissions:
   contents: read
@@ -20,7 +20,7 @@ permissions:
 
 jobs:
   enforce:
-    uses: ansible/actions/.github/workflows/openapi-changelog-fragment.yml@216419226018c512a37ed606e85b9df6aca50fee
+    uses: ansible/actions/.github/workflows/openapi-changelog-fragment.yml@37fd7d4883cfd83f9137c95345e463429d784576
     with:
       spec-paths: "galaxy_ng/app/static/galaxy.json"
-      fragment-dir: "changelogs/fragments"
+      fragment-dir: "api_changelog/fragments"
