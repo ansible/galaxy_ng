@@ -31,7 +31,13 @@ jobs:
 
       - name: Extract PR number from coverage.xml
         run: |
-          echo "PR_NUMBER=$(grep -m 1 '<!-- PR' coverage.xml | awk '{print $3}')" >> $GITHUB_ENV
+          PR_NUMBER_RAW=$(grep -m 1 '<!-- PR' coverage.xml | awk '{print $3}')
+          # Expect a plain PR number; bail out if the artifact doesn't contain one.
+          if [[ ! "$PR_NUMBER_RAW" =~ ^[0-9]+$ ]]; then
+            echo "::error::Expected a numeric PR number, got: $PR_NUMBER_RAW"
+            exit 1
+          fi
+          echo "PR_NUMBER=$PR_NUMBER_RAW" >> "$GITHUB_ENV"
 
       - name: Get PR info
         uses: octokit/request-action@v2.x
@@ -45,17 +51,38 @@ jobs:
 
       - name: Set PR info into env
         run: |
+          # Confirm the PR from the artifact matches the run that produced it
+          # (head repo + branch + commit) before using its refs or checking it out.
+          if [[ "$PR_HEAD_SHA" != "$RUN_HEAD_SHA" \
+             || "$PR_HEAD_REPO" != "$RUN_HEAD_REPO" \
+             || "$PR_HEAD_REF" != "$RUN_HEAD_REF" ]]; then
+            echo "::error::Artifact PR does not match triggering run ($PR_HEAD_REPO:$PR_HEAD_REF@$PR_HEAD_SHA != $RUN_HEAD_REPO:$RUN_HEAD_REF@$RUN_HEAD_SHA)"
+            exit 1
+          fi
           echo "PR_BASE=$PR_BASE_VALUE" >> $GITHUB_ENV
           echo "PR_HEAD=$PR_HEAD_VALUE" >> $GITHUB_ENV
         env:
           PR_BASE_VALUE: ${{ fromJson(steps.pr_info.outputs.data).base.ref }}
           PR_HEAD_VALUE: ${{ fromJson(steps.pr_info.outputs.data).head.ref }}
+          PR_HEAD_SHA: ${{ fromJson(steps.pr_info.outputs.data).head.sha }}
+          PR_HEAD_REPO: ${{ fromJson(steps.pr_info.outputs.data).head.repo.full_name }}
+          PR_HEAD_REF: ${{ fromJson(steps.pr_info.outputs.data).head.ref }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+          RUN_HEAD_REPO: ${{ github.event.workflow_run.head_repository.full_name }}
+          RUN_HEAD_REF: ${{ github.event.workflow_run.head_branch }}
 
       - name: Add base branch
         run: |
-          gh pr checkout ${{ env.PR_NUMBER }}
+          gh pr checkout "$PR_NUMBER"
+          # Make sure we analyze the same commit that triggered this run.
+          if [[ "$(git rev-parse HEAD)" != "$RUN_HEAD_SHA" ]]; then
+            echo "::error::Checked-out HEAD does not match the triggering commit"
+            exit 1
+          fi
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          PR_NUMBER: ${{ env.PR_NUMBER }}
+          RUN_HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
 
       - name: 'Extract and export repo owner/name'
         shell: bash
@@ -74,6 +101,7 @@ jobs:
           SONAR_TOKEN: ${{ secrets.CICD_ORG_SONAR_TOKEN_CICD_BOT || secrets.AAP_ORG_SONAR_TOKEN_ANSIBLE_CICD_BOT }}
         with:
           args: >
+            -Dsonar.host.url=https://sonarcloud.io
             -Dsonar.projectKey=${{ env.REPO_OWNER }}_${{ env.REPO_NAME }}
             -Dsonar.organization=${{ env.REPO_OWNER }}
             -Dsonar.scm.revision=${{ github.event.workflow_run.head_sha }}
