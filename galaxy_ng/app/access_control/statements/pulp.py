@@ -562,6 +562,11 @@ PULP_ANSIBLE_VIEWSETS = {
                 "action": "create",
                 "principal": "authenticated",
                 "effect": "allow",
+                "condition": [
+                    "has_required_repo_perms_on_upload:ansible.modify_ansible_repo_content",
+                    "has_required_repo_perms_on_upload:ansible.view_ansiblerepository",
+                    "has_upload_param_model_or_domain_or_obj_perms:core.change_upload",
+                ],
             },
             {
                 "action": "*",

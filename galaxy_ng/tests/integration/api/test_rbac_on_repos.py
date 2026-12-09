@@ -1,6 +1,7 @@
 import pytest
 import logging
 
+from galaxy_ng.tests.integration.utils.collection_utils import build_collection, setup_multipart
 from galaxy_ng.tests.integration.utils.repo_management_utils import (
     create_repo_and_dist,
     search_collection_endpoint,
@@ -29,7 +30,7 @@ from galaxykit.repositories import (
     add_permissions_to_repository,
     delete_distribution,
 )
-from galaxykit.utils import GalaxyClientError
+from galaxykit.utils import GalaxyClientError, wait_for_task
 
 logger = logging.getLogger(__name__)
 
@@ -139,6 +140,44 @@ class TestRBACRepos:
                 gc_user, content_units, repo_pulp_href
             )  # (needs change_ansiblerepository)
         assert ctx.value.response.status_code == 403
+
+    @pytest.mark.rbac_repos
+    @pytest.mark.iqe_rbac_test
+    def test_collection_version_create_requires_repo_permissions(self, galaxy_client):
+        """Direct Pulp content uploads require permission on the destination repository."""
+        gc_admin = galaxy_client("iqe_admin")
+        repo_name = f"repo-test-{generate_random_string()}"
+        repo_pulp_href = create_repo_and_dist(gc_admin, repo_name)
+        namespace_name = create_test_namespace(gc_admin)
+        artifact = build_collection(
+            "skeleton",
+            config={
+                "namespace": namespace_name,
+                "name": f"rbac_{generate_random_string()}",
+                "version": "1.0.0",
+                "tags": [],
+            },
+        )
+        payload = setup_multipart(artifact.filename, {"repository": repo_pulp_href})
+        endpoint = "pulp/api/v3/content/ansible/collection_versions/"
+
+        user, group = add_new_user_to_new_group(gc_admin)
+        gc_user = galaxy_client(user)
+        with pytest.raises(GalaxyClientError) as ctx:
+            gc_user.post(endpoint, payload["args"], headers=payload["headers"])
+        assert ctx.value.response.status_code == 403
+
+        permissions = [
+            "ansible.modify_ansible_repo_content",
+            "ansible.view_ansiblerepository",
+        ]
+        role_name = f"galaxy.rbac_test_role_{generate_random_string()}"
+        gc_admin.create_role(role_name, "any_description", permissions)
+        gc_admin.add_role_to_group(role_name, group["id"])
+
+        task = gc_user.post(endpoint, payload["args"], headers=payload["headers"])
+        result = wait_for_task(gc_user, task)
+        assert result["state"] == "completed"
 
     @pytest.mark.rbac_repos
     @pytest.mark.iqe_rbac_test
