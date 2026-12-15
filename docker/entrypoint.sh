@@ -202,8 +202,9 @@ setup_container_signing_service() {
 
 schedule_resource_sync_task() {
     if dynaconf get RESOURCE_SERVER__URL >/dev/null 2>&1; then
-        log_message "Scheduling Resource Sync Task to execute every 15 minutes"
-        django-admin task-scheduler --id dab_sync --interval 15 --path "galaxy_ng.app.tasks.resource_sync.run" || true
+        log_message "Scheduling Resource Sync Task from RESOURCE_SYNC_INTERVAL_SECONDS"
+        # Interval comes from DAB's RESOURCE_SYNC_INTERVAL_SECONDS (default 900).
+        django-admin task-scheduler --id dab_sync --path "galaxy_ng.app.tasks.resource_sync.run" || true
     else
         log_message "Resource Server is not enabled, skipping sync scheduling"
     fi

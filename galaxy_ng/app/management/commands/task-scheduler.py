@@ -1,6 +1,8 @@
 import importlib
-from django.core.management.base import BaseCommand, CommandError
 from datetime import timedelta
+
+from django.conf import settings
+from django.core.management.base import BaseCommand, CommandError
 from django.utils.timezone import now
 
 
@@ -21,9 +23,18 @@ class Command(BaseCommand):
         )
         parser.add_argument(
             '--interval',
-            required=True,
             type=int,
+            default=None,
             help="Interval in minutes"
+        )
+        parser.add_argument(
+            '--interval-seconds',
+            type=int,
+            default=None,
+            help=(
+                "Interval in seconds. If neither interval flag is set, "
+                "uses RESOURCE_SYNC_INTERVAL_SECONDS (default 900)."
+            ),
         )
         parser.add_argument(
             '--force',
@@ -37,7 +48,7 @@ class Command(BaseCommand):
         TaskSchedule = importlib.import_module("pulpcore.app.models").TaskSchedule
         identifier = options["id"]
         function_path = options["path"]
-        dispatch_interval = timedelta(minutes=options["interval"])
+        dispatch_interval = self._dispatch_interval(options)
         next_dispatch = now() + dispatch_interval
 
         if existing := TaskSchedule.objects.filter(name=identifier):
@@ -59,3 +70,14 @@ class Command(BaseCommand):
             f"{task.name} scheduled for every {dispatch_interval} minutes. "
             f"next execution on: {next_dispatch}"
         )
+
+    def _dispatch_interval(self, options):
+        if options["interval"] is not None and options["interval_seconds"] is not None:
+            raise CommandError("Use only one of --interval and --interval-seconds.")
+        if options["interval_seconds"] is not None:
+            return timedelta(seconds=options["interval_seconds"])
+        if options["interval"] is not None:
+            return timedelta(minutes=options["interval"])
+        # DAB setting; keep 900 when older DAB lacks it.
+        seconds = getattr(settings, "RESOURCE_SYNC_INTERVAL_SECONDS", 900)
+        return timedelta(seconds=seconds)
