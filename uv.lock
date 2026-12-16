@@ -1468,7 +1468,7 @@ requires-dist = [
     { name = "pillow", specifier = ">=13.0.0" },
     { name = "pulp-ansible", specifier = ">=0.30.4,<0.31" },
     { name = "pulp-container", specifier = ">=2.27.14,<2.28" },
-    { name = "pulpcore", specifier = ">=3.105.24,<3.106" },
+    { name = "pulpcore", specifier = ">=3.105.31,<3.106" },
     { name = "pyasn1", specifier = ">=0.6.4" },
     { name = "pyjwt", extras = ["crypto"], specifier = ">=2.14.0" },
     { name = "pyopenssl", specifier = ">=25.3.0" },
@@ -2555,7 +2555,7 @@ wheels = [
 
 [[package]]
 name = "pulpcore"
-version = "3.105.28"
+version = "3.105.31"
 source = { registry = "https://pypi.org/simple" }
 dependencies = [
     { name = "aiodns" },
@@ -2599,9 +2599,9 @@ dependencies = [
     { name = "whitenoise" },
     { name = "yarl" },
 ]
-sdist = { url = "https://files.pythonhosted.org/packages/10/9b/8b20dc252d2d49936f34877bb9dd9aa45a33c55e8a40d49c6203c1760214/pulpcore-3.105.28.tar.gz", hash = "sha256:ecdfc154309509f31a0542dd64fe5c355e21e88e7774f68509799bcea69a4979", size = 673333, upload-time = "2026-11-17T16:24:18.869Z" }
+sdist = { url = "https://files.pythonhosted.org/packages/ca/f2/a338ed1e182d5b6b470ed32117831774b9525e5117aaa274e44fb40147e2/pulpcore-3.105.31.tar.gz", hash = "sha256:2f36dcf6144289ed4a177d2046776c02f52190b86ba500c35bb59ab5cd818918", size = 677026, upload-time = "2026-12-16T15:55:53.725Z" }
 wheels = [
-    { url = "https://files.pythonhosted.org/packages/9c/77/60c588f728bb4cb6d479b809f85a74e4646d6dfbdd49df7b638c0620b9b6/pulpcore-3.105.28-py3-none-any.whl", hash = "sha256:fe667d8c1e46647f0b4bd3ac2fd2cbb19c7a33cbb955a9025119d3ec7ac651f1", size = 764052, upload-time = "2026-11-17T16:24:16.434Z" },
+    { url = "https://files.pythonhosted.org/packages/15/6e/7ba7876a89f3cbde4c9395f82d26e6ed04c0477feecca640707ff3e5e4fe/pulpcore-3.105.31-py3-none-any.whl", hash = "sha256:318760cb1d5999ea43965a12fea21c259314db46913c77be23b09f687148bb16", size = 769018, upload-time = "2026-12-16T15:55:51.887Z" },
 ]
 
 [[package]]
