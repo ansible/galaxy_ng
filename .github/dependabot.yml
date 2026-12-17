@@ -5,3 +5,12 @@ updates:
     directory: "/"
     schedule:
       interval: "monthly"
+    ignore:
+      # These five reusable workflows follow the api-contract-stable tag by
+      # design; don't let Dependabot rewrite the ref. Other ansible/actions
+      # workflows are still updated normally.
+      - dependency-name: "ansible/actions/.github/workflows/oasdiff-detect-breaking-changes.yml"
+      - dependency-name: "ansible/actions/.github/workflows/oasdiff-post-breaking-change-comment.yml"
+      - dependency-name: "ansible/actions/.github/workflows/openapi-changelog-fragment.yml"
+      - dependency-name: "ansible/actions/.github/workflows/openapi-post-changelog-comment.yml"
+      - dependency-name: "ansible/actions/.github/workflows/approval-label-authorization.yml"
