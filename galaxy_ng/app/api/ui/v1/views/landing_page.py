@@ -3,7 +3,7 @@ from random import sample
 from rest_framework.response import Response
 from pulp_ansible.app.models import CollectionVersion, AnsibleDistribution
 from galaxy_ng.app.models import Namespace
-from galaxy_ng.app import settings
+from django.conf import settings
 from galaxy_ng.app.api import base as api_base
 
 
