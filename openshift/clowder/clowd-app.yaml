@@ -45,6 +45,7 @@ objects:
       ANSIBLE_LOCAL_TMP = '/tmp/ansible'
       REQUIRE_V1_OR_GREATER = True
       CHECK_REQUIRED_TAGS = True
+      run_ansible_doc = False
 
 - apiVersion: cloud.redhat.com/v1alpha1
   kind: ClowdApp
